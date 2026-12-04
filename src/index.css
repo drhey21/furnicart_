@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-cream: #F7F3EB;
+  --color-cream-light: #FAF8F3;
+  --color-cream-dark: #EAE2D3;
+  --color-obsidian: #141413;
+  --color-charcoal: #242321;
+  --color-muted: #6B655C;
+  --color-burnt: #C8521A;
+  --color-burnt-hover: #A84212;
+  --color-burnt-soft: #F6E6DC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-obsidian);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom accessible range input styling for Cream / Black / Burnt Orange */
+input[type="range"].furni-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].furni-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #DDD4C3;
+}
+
+input[type="range"].furni-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #C8521A;
+  border: 2px solid #FAF8F3;
+  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.25);
+  margin-top: -8px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].furni-range::-webkit-slider-thumb:hover {
+  background: #A84212;
+  transform: scale(1.1);
+}
+
+input[type="range"].furni-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #DDD4C3;
+}
+
+input[type="range"].furni-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #C8521A;
+  border: 2px solid #FAF8F3;
+  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
